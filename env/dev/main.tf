@@ -54,6 +54,7 @@ module "network" {
   bastion_sku           = "Basic" # Basic is sufficient for dev; upgrade for prod
   allowed_ssh_ips       = var.allowed_ssh_ips
   allowed_rdp_ips       = var.allowed_rdp_ips
+  allowed_dev_ips       = var.allowed_dev_ips
 
   tags = var.tags
 }

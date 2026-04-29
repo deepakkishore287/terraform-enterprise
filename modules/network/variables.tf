@@ -72,3 +72,9 @@ variable "allowed_rdp_ips" {
   type        = list(string)
   default     = []
 }
+
+variable "allowed_dev_ips" {
+  description = "List of IPs allowed to access the dev app (port 8080)"
+  type        = list(string)
+  default     = []
+}

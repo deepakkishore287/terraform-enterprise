@@ -112,7 +112,23 @@ resource "azurerm_network_security_group" "vm" {
     }
   }
 
-  # ── Hard deny all other internet inbound ─────────────────────────────────
+  # Dev app port — allowed from specific public IPs
+  dynamic "security_rule" {
+    for_each = length(var.allowed_dev_ips) > 0 ? [1] : []
+    content {
+      name                       = "Allow-Dev-App-PublicIPs"
+      priority                   = 902
+      direction                  = "Inbound"
+      access                     = "Allow"
+      protocol                   = "Tcp"
+      source_port_range          = "*"
+      destination_port_range     = "8080"
+      source_address_prefixes    = var.allowed_dev_ips
+      destination_address_prefix = "*"
+    }
+  }
+
+    # ── Hard deny all other internet inbound ─────────────────────────────────
   security_rule {
     name                       = "Deny-Internet-All"
     priority                   = 4000

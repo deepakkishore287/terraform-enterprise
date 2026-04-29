@@ -49,3 +49,9 @@ variable "allowed_rdp_ips" {
   type        = list(string)
   default     = []
 }
+
+variable "allowed_dev_ips" {
+  description = "List of public IPs (CIDR) allowed to RDP into VMs"
+  type        = list(string)
+  default     = []
+}
